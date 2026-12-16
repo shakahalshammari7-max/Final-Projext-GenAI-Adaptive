@@ -778,9 +778,7 @@ class _HomeScreenState extends State<HomeScreen> {
         color: const Color(0xFF10B981),
         badgeText: l10n.isArabic ? 'ذاكرة بصرية' : 'Memory Pair',
         onPlay: () {
-          Navigator.pushNamed(context, AppRoutes.childMatchingGame, arguments: {
-            'categoryId': 'animals',
-          });
+          _showGameCategoryChooser(context, l10n, initialMode: 1);
         },
       ),
       _GameShowcaseData(
@@ -792,9 +790,7 @@ class _HomeScreenState extends State<HomeScreen> {
         color: const Color(0xFF8B5CF6),
         badgeText: l10n.isArabic ? 'مهدئ حسي' : 'Calm Sensory',
         onPlay: () {
-          Navigator.pushNamed(context, AppRoutes.childBubbleGame, arguments: {
-            'categoryId': 'animals',
-          });
+          _showGameCategoryChooser(context, l10n, initialMode: 2);
         },
       ),
     ];
@@ -1219,8 +1215,12 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void _showGameCategoryChooser(BuildContext context, AppLocalizations l10n) {
-    int selectedGameMode = 0; // 0: AI Quiz, 1: AI Match Game, 2: Bubble Pop
+  void _showGameCategoryChooser(
+    BuildContext context,
+    AppLocalizations l10n, {
+    int initialMode = 0,
+  }) {
+    int selectedGameMode = initialMode; // 0: AI Quiz, 1: AI Match Game, 2: Bubble Pop
 
     showModalBottomSheet(
       context: context,
